@@ -19,6 +19,19 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
+## Coach (Grok Bot) diet feed
+
+Vitality can feed your Grok Bot **Coach** so it coaches from real logs:
+
+1. Log meals in Vitality (or load a sample day).
+2. Open **Coach** → **Sync to Coach** (or download the `.md` briefing and attach it in Coach).
+3. In Coach, add the MCP server: `<your-vitality-url>/api/mcp`
+4. Paste the Coach instructions from the Coach page into Coach’s standing memory.
+
+Tools Coach can call: `get_today_diet`, `get_week_diet`, `get_coaching_hints`, `get_diet_briefing_markdown`.
+
+Optional auth: set `COACH_TOKEN` and send `Authorization: Bearer …`.
+
 ## Live AI food estimates
 
 Set an OpenAI API key so `/api/analyze-food` can call vision:

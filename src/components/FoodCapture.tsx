@@ -21,7 +21,7 @@ async function fileToDataUrl(file: File): Promise<string> {
 }
 
 export function FoodCapture() {
-  const { addFoodEntry } = useHealth();
+  const { addFoodEntry, state } = useHealth();
   const inputRef = useRef<HTMLInputElement>(null);
   const [preview, setPreview] = useState<string | null>(null);
   const [mealType, setMealType] = useState<MealType>("lunch");
@@ -60,15 +60,27 @@ export function FoodCapture() {
 
   function saveEntry() {
     if (!result || !preview) return;
-    addFoodEntry({
+    const entry = {
       createdAt: new Date().toISOString(),
       mealType,
       photoDataUrl: preview,
       items: result.items,
       totals: result.totals,
-      source: result.source === "ai" ? "ai" : "sample",
+      source: (result.source === "ai" ? "ai" : "sample") as "ai" | "sample",
       notes: result.note,
-    });
+    };
+    addFoodEntry(entry);
+    // Best-effort sync so Coach MCP stays current (photos stripped server-side)
+    void fetch("/api/coach/sync", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        state: {
+          ...state,
+          food: [{ ...entry, id: "pending" }, ...state.food],
+        },
+      }),
+    }).catch(() => undefined);
     setPreview(null);
     setResult(null);
   }

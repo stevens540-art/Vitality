@@ -3,6 +3,7 @@
 import { EMPTY_STATE, type HealthState } from "./types";
 
 export { uid } from "./id";
+export { todayKey, isSameDay } from "./dates";
 
 const STORAGE_KEY = "vitality-health-v1";
 
@@ -26,14 +27,6 @@ export function loadState(): HealthState {
 export function saveState(state: HealthState) {
   if (typeof window === "undefined") return;
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-}
-
-export function todayKey(d = new Date()) {
-  return d.toISOString().slice(0, 10);
-}
-
-export function isSameDay(iso: string, day = todayKey()) {
-  return iso.slice(0, 10) === day;
 }
 
 export function sumMacros(items: { calories: number; proteinG: number; carbsG: number; fatG: number; fiberG?: number }[]) {

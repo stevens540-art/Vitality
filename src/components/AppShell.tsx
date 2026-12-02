@@ -8,7 +8,8 @@ const links = [
   { href: "/", label: "Today" },
   { href: "/food", label: "Food" },
   { href: "/trackers", label: "Trackers" },
-  { href: "/apple-health", label: "Apple Health" },
+  { href: "/coach", label: "Coach" },
+  { href: "/apple-health", label: "Health" },
 ];
 
 export function AppShell({ children }: { children: ReactNode }) {
