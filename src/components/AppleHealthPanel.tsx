@@ -129,11 +129,17 @@ export function AppleHealthPanel() {
       <section className="glass-panel rounded-[1.8rem] p-6">
         <h2 className="brand-font text-2xl">Live HealthKit sync</h2>
         <p className="mt-2 max-w-3xl text-sm text-[var(--ink-soft)]">
-          Continuous two-way sync with Apple Health requires a native iOS app (HealthKit). This web
-          app covers photo food logging, trackers, and file-based Health import/export today. A
-          companion iOS shell can be added next to read/write HealthKit in the background while this
-          UI stays your dashboard.
+          The SwiftUI companion in <code className="rounded bg-[var(--mist)] px-1">ios/</code> reads
+          and writes Apple Health on device. It sends meal photos to this app&apos;s{" "}
+          <code className="rounded bg-[var(--mist)] px-1">/api/analyze-food</code> endpoint, then
+          saves confirmed macros into HealthKit so Watch and other apps stay in sync. Use XML
+          import/export here for desktop backup; use the iOS app for live HealthKit.
         </p>
+        <ol className="mt-4 list-decimal space-y-1 pl-5 text-sm text-[var(--ink-soft)]">
+          <li>Open <code className="rounded bg-[var(--mist)] px-1">ios/README.md</code> and generate the Xcode project.</li>
+          <li>Run the web server with LAN access: <code className="rounded bg-[var(--mist)] px-1">npm run dev:lan</code>.</li>
+          <li>On iPhone → Health tab, set API base URL to your Mac&apos;s IP on port 3000.</li>
+        </ol>
       </section>
     </div>
   );

@@ -32,13 +32,25 @@ Without a key, Vitality returns clearly labeled **sample estimates** so you can 
 
 ## Apple Health
 
-| Direction | How |
-|-----------|-----|
-| Out of Vitality | Apple Health page → Download `export.xml` |
-| Into Vitality | iPhone Health → profile → Export All Health Data → unzip → upload `export.xml` |
+| Path | How |
+|------|-----|
+| **Live HealthKit (iOS)** | Native companion in [`ios/`](./ios) — reads/writes Health, camera → `/api/analyze-food` |
+| Export from web | Apple Health page → Download `export.xml` |
+| Import to web | iPhone Health → Export All Health Data → unzip → upload `export.xml` |
 
-Continuous two-way HealthKit sync needs a native iOS companion; the web app covers file-based sync today.
+### iOS companion quick start
+
+```bash
+# Terminal 1 — web API reachable on your LAN
+npm run dev:lan
+
+# Terminal 2 — on a Mac
+brew install xcodegen
+cd ios && xcodegen generate && open Vitality.xcodeproj
+```
+
+On the phone, set the API base URL to `http://<mac-lan-ip>:3000`. Details: [`ios/README.md`](./ios/README.md).
 
 ## Stack
 
-Next.js (App Router), TypeScript, Tailwind CSS, localStorage.
+Next.js (App Router), TypeScript, Tailwind CSS, localStorage, SwiftUI + HealthKit companion.
